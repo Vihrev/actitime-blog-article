@@ -270,9 +270,9 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .video .glow { left: 290px; top: -30px; width: 668px; height: 751px; filter: blur(36.5px); }
 .video > img { position: absolute; left: 340px; top: 53px; width: 616.8px; max-width: none; border-radius: 9.7px; }
 .video b { position: absolute; left: 33px; top: 71px; width: 365px; font-size: 60px; line-height: 84px; }
-.video button { position: absolute; left: 302px; top: 149px; width: 96px; height: 96px; border-radius: 50%; background: #fff; box-shadow: 0 12px 32px rgba(13, 31, 64, .3); transition: transform .2s; }
+.video button { display: grid; place-items: center; position: absolute; left: 302px; top: 149px; width: 96px; height: 96px; border-radius: 50%; background: #fff; box-shadow: 0 12px 32px rgba(13, 31, 64, .3); transition: transform .2s; }
 .video button:hover { transform: scale(1.06); }
-.video button svg { display: block; margin: 33px 0 0 38px; }
+.video button svg { display: block; margin-left: 6px; }
 
 /* Large banner */
 .banner { position: relative; height: 300px; overflow: hidden; }
