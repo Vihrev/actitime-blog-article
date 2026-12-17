@@ -382,7 +382,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 @media (max-width: 960px) {
   .layout { grid-template-columns: minmax(0, 700px); }
-  .toc { position: static; }
+  .toc { position: relative; top: 0; }
   .toc ul { max-height: none; }
   .rail { grid-column: 1; }
   .related .cards { grid-template-columns: 1fr; max-width: 424px; }
@@ -418,6 +418,15 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .footer .news form { gap: 12px; }
   .footer .news button { width: 120px; }
 }
+/* Prototype only: element names on the corners and their switch (added by script.js) */
+.named:not(.toc) { position: relative; }
+.el-name { position: absolute; z-index: 5; top: -12px; right: -8px; padding: 0 10px; border: 2px solid #fff; border-radius: 14px; background: #cff0d5; color: var(--ink); font: 600 12px/20px var(--mont); text-align: left; white-space: nowrap; pointer-events: none; }
+.hero .el-name, .related .el-name { right: 24px; }
+.related .el-name { display: inline; padding: 0 10px; }
+.no-names .named .el-name { display: none; }
+.names-switch { position: fixed; z-index: 20; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--ink-10); border-radius: 24px; background: #fff; box-shadow: 0 4px 16px rgba(13, 30, 64, .12); color: var(--ink); font: 600 14px/20px var(--mont); cursor: pointer; }
+.names-switch::before { content: ""; width: 32px; height: 18px; border-radius: 9px; background: radial-gradient(circle at 9px 9px, #fff 6.5px, transparent 7px) var(--ink-25); }
+.names-switch[aria-checked=true]::before { background: radial-gradient(circle at 23px 9px, #fff 6.5px, transparent 7px) #42c657; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }

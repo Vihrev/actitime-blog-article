@@ -93,3 +93,67 @@ $$('form').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
   $('[role=status]', f).textContent = 'This is a demo page: the form is not sent.';
 }));
+
+// Prototype only: element names from the design system on the corner of each block.
+// The switch in the bottom left corner shows and hides them.
+[
+  ['.hero .wrap', 'Hero'],
+  ['.toc', 'Contents'],
+  ['.ai', 'Summarize with AI'],
+  ['.product', 'Product card'],
+  ['.google', 'Preferred source'],
+  ['.card.tone.grey:has(.panel > .big)', 'Highlight, text'],
+  ['.card.tone.grey:has(.marks)', 'Highlight, list'],
+  ['.key', 'Key takeaways'],
+  ['.ticks', 'Bulleted list'],
+  ['.triggers', 'Automation triggers', '.fit'],
+  ['.wide', 'Wide table'],
+  ['.card.note', 'Note'],
+  ['.mail', 'Email report', '.fit'],
+  ['.tags', 'Tags'],
+  ['.good, .bad', 'Pros and cons'],
+  ['.compact', 'Compact banner'],
+  ['.chat', 'Team chat', '.fit'],
+  ['.look', 'How it looks in actiTIME'],
+  ['.steps', 'Numbered list'],
+  ['.review', 'Customer review'],
+  ['.video', 'Video cover', '.fit'],
+  ['.card.banner', 'Large banner'],
+  ['.formula', 'Formula'],
+  ['.calc', 'Calculator'],
+  ['.faq', 'FAQ'],
+  ['.author', 'Author'],
+  ['.final', 'Final form'],
+  ['.related', 'Related articles'],
+].forEach(([selector, name, outer]) => $$(selector).forEach((el, i) => {
+  let box = outer ? el.closest(outer) : el;
+  // Lists and blocks that clip their content get a wrapper, so the name stays visible
+  if (box.matches('ul, ol, .fit, .wide, .banner')) {
+    const wrapper = document.createElement('div');
+    box.before(wrapper);
+    wrapper.append(box);
+    box = wrapper;
+  }
+  box.classList.add('named');
+  const pill = document.createElement('span');
+  pill.className = 'el-name';
+  pill.setAttribute('aria-hidden', 'true');
+  pill.textContent = selector.includes('.big') && i === 0 ? 'Lead paragraph' : name;
+  box.append(pill);
+}));
+
+const names = document.createElement('button');
+names.type = 'button';
+names.className = 'names-switch';
+names.setAttribute('role', 'switch');
+names.textContent = 'Element names';
+function showNames(on) {
+  document.body.classList.toggle('no-names', !on);
+  names.setAttribute('aria-checked', on);
+  try { localStorage.setItem('element-names', on ? 'on' : 'off'); } catch {}
+}
+let saved = null;
+try { saved = localStorage.getItem('element-names'); } catch {}
+showNames(saved !== 'off');
+names.addEventListener('click', () => showNames(document.body.classList.contains('no-names')));
+document.body.append(names);
