@@ -76,10 +76,14 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .hero .lead { margin-top: 20px; font-size: 18px; line-height: 25px; }
 .byline { margin-top: 36px; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; }
 .byline img { flex: none; width: 48px; height: 48px; border-radius: 50%; }
-.byline p { min-height: 20px; }
+.byline p { min-height: 20px; white-space: nowrap; }
 .byline b { display: block; font-size: 16px; line-height: 22px; }
 .byline p + p { margin-top: 4px; }
 .byline .when { margin-left: auto; text-align: right; }
+/* Second version of the first screen (v2.html): author | date | button in one row */
+.hero-2 .byline .when { margin: 0; text-align: left; }
+.hero-2 .byline .when, .hero-2 .byline .btn { position: relative; margin-left: 48px; }
+.hero-2 .byline .when::before, .hero-2 .byline .btn::before { content: ""; position: absolute; left: -30px; top: 50%; width: 1px; height: 40px; margin-top: -20px; background: var(--ink-25); }
 
 /* Three columns */
 .layout { display: grid; grid-template-columns: 240px 700px 300px; gap: 40px; padding-top: 56px; padding-bottom: 110px; }
@@ -399,6 +403,9 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .byline { flex-wrap: wrap; }
   .byline .when { display: flex; gap: 12px; width: 100%; margin: 0; text-align: left; }
   .byline .when p { margin: 0; }
+  .hero-2 .byline .when, .hero-2 .byline .btn { margin-left: 0; }
+  .hero-2 .byline .btn { margin-top: 8px; }
+  .hero-2 .byline .when::before, .hero-2 .byline .btn::before { display: none; }
   .hero h1, .article h2, .final h2 { font-size: 30px; }
   .article h2, .final h2 { line-height: 42px; }
   .author h2 { font-size: 20px; line-height: 28px; }
