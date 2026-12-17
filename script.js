@@ -80,22 +80,13 @@ function count() {
 calc.addEventListener('input', count);
 count();
 
-// Summarize and share links use the address of this page
+// Summarize links use the address of this page
 const url = encodeURIComponent(location.href.split('#')[0]);
 const ask = encodeURIComponent('Summarize this article: ') + url;
 $('[data-ai=chatgpt]').href = 'https://chatgpt.com/?q=' + ask;
 $('[data-ai=claude]').href = 'https://claude.ai/new?q=' + ask;
 $('[data-ai=gemini]').href = 'https://gemini.google.com/app';
 $('[data-ai=perplexity]').href = 'https://www.perplexity.ai/search?q=' + ask;
-$('[data-share=linkedin]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
-$('[data-share=x]').href = 'https://x.com/intent/post?url=' + url;
-$('[data-share=facebook]').href = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
-$('[data-share=copy]').addEventListener('click', async e => {
-  const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(location.href.split('#')[0]); b.textContent = 'Copied'; }
-  catch { b.textContent = 'Not copied'; }
-  setTimeout(() => { b.textContent = 'Copy link'; }, 1600);
-});
 
 // Forms are a demo: nothing is sent anywhere
 $$('form').forEach(f => f.addEventListener('submit', e => {
