@@ -1,6 +1,7 @@
 /* Colours and sizes come from the actiTIME design system (DS2.2.1) */
 :root {
   --ink: #0d1e40;
+  --ink-3: #f8f8fa;
   --ink-5: #f3f4f7;
   --ink-10: #e8ebf0;
   --ink-25: #c4cbd9;
@@ -131,9 +132,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .intro p { margin-top: 32px; }
 .group { display: flex; flex-direction: column; gap: 16px; }
 
-.key .panel { padding: 28px 32px; background: var(--ink-5); }
+.key .panel { padding: 28px 32px; background: #fff; }
+.key h3 { padding-bottom: 8px; }
+.key h3 img { width: 28px; height: 28px; }
 .key h3 { display: flex; align-items: center; gap: 12px; font: 700 30px/42px var(--mont); }
-.key li { position: relative; margin-top: 10px; padding-left: 20px; font-size: 18px; line-height: 25px; }
+.key li { position: relative; margin-top: 16px; padding-left: 20px; font-size: 18px; line-height: 25px; }
 .key li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 
 .ticks li { padding-left: 35px; font-size: 18px; line-height: 25px; background: url(img/tick.svg) 3px 3px no-repeat; }
@@ -147,7 +150,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .steps span { display: block; margin-top: 8px; }
 
 .tone .panel { padding: 24px 32px; font-size: 18px; line-height: 25px; }
-.tone.grey .panel { background: var(--ink-5); }
+.tone.grey .panel { background: var(--ink-3); }
 .tone.good .panel { background: #edfaef; }
 .tone.bad .panel { background: #fff6f2; }
 .tone .big { font-size: 20px; line-height: 28px; }
@@ -163,9 +166,9 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .source a { color: var(--link); }
 .source a:hover { text-decoration: underline; }
 
-.note .panel { padding: 24px 32px; background: var(--ink-5); font-size: 18px; line-height: 25px; }
+.note .panel { padding: 24px 32px; background: var(--ink-3); font-size: 18px; line-height: 25px; }
 
-.formula .panel { padding: 32px 12px 32px 21.5px; background: var(--ink-5); font-size: 18px; line-height: 25px; }
+.formula .panel { padding: 32px 12px 32px 21.5px; background: var(--ink-3); font-size: 18px; line-height: 25px; }
 .formula p { display: flex; flex-wrap: wrap; column-gap: 15px; padding-bottom: 5px; }
 .formula b { color: var(--violet); }
 
@@ -176,12 +179,12 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .tags li:nth-child(4) { background-color: #ffede6; }
 .article h4 { font: 700 20px/28px var(--mont); }
 
-.compact .panel { display: flex; align-items: center; gap: 14px; padding: 43px 18px; background: var(--ink-5); line-height: 22px; }
+.compact .panel { display: flex; align-items: center; gap: 14px; padding: 43px 18px; background: var(--ink-3); line-height: 22px; }
 .compact p { flex: 1; }
 .compact b { display: block; margin-bottom: 4px; }
 
 .review { position: relative; }
-.review .panel { padding: 44px 32px 32px; background: var(--ink-5); }
+.review .panel { padding: 44px 32px 32px; background: var(--ink-3); }
 .review .logo { width: 148px; padding: 8px 14px; border-radius: 12px; background: #fff; }
 .review h3 { margin-top: 20px; font: 700 20px/28px var(--mont); }
 .review blockquote { margin-top: 20px; font-size: 20px; line-height: 28px; }
@@ -189,7 +192,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .review .q1 { position: absolute; left: 42px; top: -16px; }
 .review .q2 { position: absolute; right: 42px; bottom: -16px; }
 
-.look .panel { padding: 16px 16px 20px; background: var(--ink-5); }
+.look .panel { padding: 16px 16px 20px; background: var(--ink-3); }
 .look .pill { display: inline-block; padding: 5px 12px; border-radius: 20px; background: #fff; font: 500 14px/20px var(--mont); }
 .look .shot { margin-top: 23px; aspect-ratio: 646 / 432; border: 1px solid var(--ink-10); border-radius: 14px; background: url(img/timesheet.png) 0 0 / auto 100% no-repeat; }
 .look figcaption { margin-top: 23px; line-height: 22px; }
@@ -265,7 +268,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* Large banner */
 .banner { position: relative; height: 300px; overflow: hidden; }
-.banner::before { content: ""; position: absolute; inset: 9px; border-radius: 21px; background: var(--ink-5); opacity: .6; }
+.banner::before { content: ""; position: absolute; inset: 9px; border-radius: 21px; background: var(--ink-3); }
 .banner .text { position: absolute; left: 44px; top: 51px; width: 330px; z-index: 1; }
 .banner h3 { font: 700 24px/34px var(--mont); }
 .banner p { margin: 16px 0; font-size: 14px; line-height: 20px; }
@@ -283,7 +286,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .banner .ok { position: absolute; left: 307px; top: 226.6px; }
 
 /* Calculator */
-.calc .panel { padding: 36px 40px; background: var(--ink-5); }
+.calc .panel { padding: 36px 40px; background: var(--ink-3); }
 .calc h3 { font: 700 25px/35px var(--mont); }
 .calc h3 + p { margin-top: 8px; line-height: 22px; }
 .calc .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; align-items: end; }
@@ -299,7 +302,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* FAQ */
 .faq { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
-.faq details { border-radius: 15px; background: #f4f5f7; }
+.faq details { border-radius: 15px; background: var(--ink-3); }
 .faq summary { display: flex; gap: 16px; justify-content: space-between; padding: 25px 20px; cursor: pointer; list-style: none; font: 700 20px/28px var(--mont); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary img { flex: none; transition: transform .2s; }
@@ -417,7 +420,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .compact p { flex: 1 1 200px; }
   .calc .fields { grid-template-columns: 1fr; }
   .banner { height: auto; }
-  .banner .text { position: relative; left: auto; top: auto; width: auto; padding: 24px 20px; }
+  .banner .text { position: relative; left: auto; top: auto; width: auto; padding: 28px 20px 44px; }
   .banner .pic { position: relative; left: auto; top: auto; width: 100%; border-radius: 0 0 21px 21px; }
   .banner .pic > * { translate: -165px 0; }
   .wide th, .wide td { width: 150px; }
