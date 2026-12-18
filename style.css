@@ -201,7 +201,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 /* Wide table: scrolls both ways, header row and first column stay in place */
 .wide { position: relative; border: 1px solid var(--ink-10); border-radius: 16px; overflow: hidden; }
-.wide .scroll { height: 399px; overflow: auto; scrollbar-width: none; }
+.wide .scroll { height: 640px; overflow: auto; scrollbar-width: none; }
 .wide .scroll::-webkit-scrollbar { display: none; }
 .wide .scroll:focus-visible { outline-offset: -3px; }
 .wide table { width: 1190px; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; line-height: 22px; }
