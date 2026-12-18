@@ -206,8 +206,9 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .wide .scroll:focus-visible { outline-offset: -3px; }
 .wide table { width: 1190px; border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left; line-height: 22px; }
 .wide th, .wide td { width: 170px; height: 57px; padding: 0 15px; background: #fff; border-bottom: 1px solid var(--ink-10); }
-.wide thead th { position: sticky; top: 0; z-index: 2; height: 59px; background: var(--ink-5); }
-.wide tbody th { position: sticky; left: 0; z-index: 1; background: #f9fafb; }
+.wide thead th { position: sticky; top: 0; z-index: 2; height: 59px; background: #f0ecfb; }
+.wide tbody th { position: sticky; left: 0; z-index: 1; background: #f7f5fc; }
+.wide th:first-child { border-right: 1px solid #d7cdf3; }
 .wide thead th:first-child { left: 0; z-index: 3; }
 .wide tbody tr:last-child > * { border-bottom: 0; }
 .bar { position: absolute; z-index: 4; border-radius: 3px; background: var(--ink-25); touch-action: none; cursor: grab; transition: background-color .2s; }
